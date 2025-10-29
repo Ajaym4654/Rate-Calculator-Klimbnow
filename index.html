@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Rate Calculator</title>
+<style>
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --accent:#7c3aed;
+  --muted:#000000;
+  --glass: rgba(255,255,255,0.03);
+}
+*{box-sizing:border-box;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;}
+body{margin:0;background:linear-gradient(180deg, #ffffff 0%,  #ffffff 60%);color:#2c00ab;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px;}
+.container{width:1100px;max-width:100%;display:grid;grid-template-columns:420px 1fr;gap:24px;align-items:start;}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:20px;box-shadow:0 8px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03);}
+.header{display:flex;align-items:center;gap:12px;margin-bottom:8px;}
+.logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:20px;box-shadow:0 6px 18px rgba(124,58,237,0.18);}
+.h1{font-size:20px;font-weight:700;}
+.sub{color:var(--muted);font-size:13px;margin-top:4px;}
+.form-row{display:grid;grid-template-columns:1fr 96px;gap:12px;margin-bottom:12px;align-items:center;}
+.form-row label{font-size:13px;color:var(--muted);}
+.input, .input-small{width:100%;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:rgb(255 0 0 / 10%);color:inherit;font-size:14px;}
+.input-small{width:96px;text-align:right;}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+.table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px;}
+.table th{font-weight:600;text-align:left;color:var(--muted);padding:8px 6px;}
+.table td{padding:10px 6px;border-top:1px dashed rgba(255,255,255,0.03);}
+.result{font-weight:700;color:#ba0000;}
+.kpi{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;}
+.k{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:10px;border-radius:10px;min-width:140px;}
+.k .meta{font-size:12px;color:var(--muted);}
+.k .val{font-size:18px;font-weight:700;margin-top:6px;}
+.footer{margin-top:14px;color:var(--muted);font-size:13px;}
+.controls{display:flex;gap:8px;margin-top:8px;}
+.btn{padding:10px 12px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),#06b6d4);color:white;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(7,12,29,0.6);}
+.small{padding:8px 10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);cursor:pointer;}
+.note{font-size:12px;color:var(--muted);margin-top:8px;}
+.table-wrap{overflow:auto;max-height:420px;padding-right:8px;}
+.legend{font-size:12px;color:var(--muted);margin-bottom:8px;}
+.brand{font-weight:700;color:var(--accent);}
+
+.footer-bottom {
+  text-align: center;
+  padding: 10px 0;
+  font-size: 13px;
+  color: #555;
+  background: #f5f5f5;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  border-top: 1px solid #ddd;
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <div class="header">
+      
+      <div>
+        <div class="h1">Rate Calculator</div>
+      </div>
+    </div>
+
+    <div class="legend">Top-level Inputs</div>
+
+    <div class="form-row">
+      <label>Bill Rate to Client</label>
+      <input id="A2" class="input-small input" type="number" step="0.01" value="120">
+    </div>
+
+    <div class="form-row">
+      <label>MSP Fees %</label>
+      <input id="B2" class="input-small input" type="number" step="0.01" value="6">
+    </div>
+
+    <div class="form-row">
+      <label>Onboarding</label>
+      <input id="E2" class="input-small input" type="number" step="0.01" value="2.5">
+    </div>
+
+    <hr style="border:none;height:1px;background:rgba(255,255,255,0.02);margin:12px 0;">
+
+    <div class="legend">Assignment / Pay Inputs (row5)</div>
+
+    <div class="grid">
+      <div>
+        <label class="sub">W2 Hourly</label>
+        <input id="A5" class="input" type="number" step="0.01" value="50">
+      </div>
+      <div>
+        <label class="sub"># of Hours per week</label>
+        <input id="B5" class="input" type="number" step="0.01" value="36">
+      </div>
+      <div>
+        <label class="sub">OT Hours</label>
+        <input id="C5" class="input" type="number" step="0.01" value="0">
+      </div>
+      <div>
+        <label class="sub"># Weeks</label>
+        <input id="D5" class="input" type="number" step="0.01" value="8">
+      </div>
+      <div>
+        <label class="sub">Non-Tax</label>
+        <input id="F5" class="input" type="number" step="0.01" value="1414">
+      </div>
+      <div>
+        <label class="sub">Final OT Bill Rate (After Deduct MSP Pay, Onb) (extra — keep 0 if unused)</label>
+        <input id="G2" class="input" type="number" step="0.01" value="0">
+      </div>
+      <div>
+        <label class="sub">(Bonus/Orientation)</label>
+        <input id="G5" class="input" type="number" step="0.01" value="0">
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn" id="calcBtn">Calculate</button>
+      <button class="small" id="resetBtn">Reset to defaults</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="header" style="margin-bottom:6px;">
+      <div class="h1">Computed Outputs</div>
+      <div style="flex:1"></div>
+    </div>
+
+    <div class="table-wrap">
+    <table class="table" id="resultsTable">
+      <thead>
+        <tr><th>Description</th><th>Value</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Agency Bill</td><td id="C2" class="result"></td></tr>
+        <tr><td>Payroll</td><td id="D2" class="result"></td></tr>
+        <tr><td>Final Bill</td><td id="F2" class="result"></td></tr>
+
+        <tr><td>Total # Hrs for Assignment</td><td id="E5" class="result"></td></tr>
+        <tr><td>Weekly Taxable</td><td id="A9" class="result"></td></tr>
+        <tr><td>Weekly gross pay With OT</td><td id="B9" class="result"></td></tr>
+        <tr><td>Total Pay Rate?</td><td id="C9" class="result"></td></tr>
+        <tr><td>OT Rate divisor</td><td id="D9" class="result"></td></tr>
+        <tr><td>OT Rate</td><td id="E9" class="result"></td></tr>
+        <tr><td>Final computed</td><td id="F9" class="result"></td></tr>
+        <tr><td>Total Out</td><td id="G9" class="result"></td></tr>
+        <tr><td>Margin</td><td id="A12" class="result"></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// helper: round to 2 decimals
+function round2(v){ return Math.round((v + Number.EPSILON) * 100) / 100; }
+
+function compute(){
+  // read inputs (as floats)
+  const A2 = parseFloat(document.getElementById('A2').value) || 0;
+  const B2 = parseFloat(document.getElementById('B2').value) || 0;
+  const E2 = parseFloat(document.getElementById('E2').value) || 0;
+
+  const A5 = parseFloat(document.getElementById('A5').value) || 0;
+  const B5 = parseFloat(document.getElementById('B5').value) || 0;
+  const C5 = parseFloat(document.getElementById('C5').value) || 0;
+  const D5 = parseFloat(document.getElementById('D5').value) || 0;
+  const F5 = parseFloat(document.getElementById('F5').value) || 0;
+  const G2 = parseFloat(document.getElementById('G2').value) || 0;
+  const G5 = parseFloat(document.getElementById('G5').value) || 0;
+
+  // Formulas replicated from Excel (exact structure)
+  // C2 = A2 - (A2*B2/100)
+  const C2 = A2 - (A2 * B2 / 100);
+
+  // D2 = C2 * 9 / 100
+  const D2 = C2 * 9 / 100;
+
+  // F2 = ROUND((C2 - (C2*D2/100) - E2),2)
+  // NOTE: following the original Excel structure: D2 is already a value (C2*9/100),
+  // but Excel formula uses (C2*D2/100) so we replicate that exact math.
+  const F2 = round2( (C2 - (C2 * D2 / 100) - E2) );
+
+  // E5 = B5*D5 + C5*D5
+  const E5 = (B5 * D5) + (C5 * D5);
+
+  // E9 = A5 * 1.5
+  const E9 = A5 * 1.5;
+
+  // A9 = A5*B5 + C5*E9
+  const A9 = (A5 * B5) + (C5 * E9);
+
+  // B9 = ((A5*B5) + (F5) + (C5*E9))
+  const B9 = (A5 * B5) + (F5) + (C5 * E9);
+
+  // C9 = ROUND(A5 + (F5/B5),2)
+  const C9 = round2( A5 + (B5 !== 0 ? (F5 / B5) : 0) );
+
+  // D9 = F5 / B5
+  const D9 = (B5 !== 0) ? (F5 / B5) : 0;
+
+  // F9 = ROUND((F2*B5*D5) + (C5*G2*D5), 2)
+  const F9 = round2( (F2 * B5 * D5) + (C5 * G2 * D5) );
+
+  // G9 = ((A5*B5*D5) + (F5*D5) + (C5*D5*E9) + G5)
+  const G9 = (A5 * B5 * D5) + (F5 * D5) + (C5 * D5 * E9) + G5;
+
+  // A12 = F9 - G9
+  const A12 = round2( F9 - G9 );
+
+  // write outputs to table
+  document.getElementById('C2').innerText = C2.toFixed(2);
+  document.getElementById('D2').innerText = D2.toFixed(2);
+  document.getElementById('F2').innerText = F2.toFixed(2);
+
+  document.getElementById('E5').innerText = E5.toFixed(2);
+  document.getElementById('A9').innerText = A9.toFixed(2);
+  document.getElementById('B9').innerText = B9.toFixed(2);
+  document.getElementById('C9').innerText = C9.toFixed(2);
+  document.getElementById('D9').innerText = D9.toFixed(2);
+  document.getElementById('E9').innerText = E9.toFixed(2);
+  document.getElementById('F9').innerText = F9.toFixed(2);
+  document.getElementById('G9').innerText = G9.toFixed(2);
+  document.getElementById('A12').innerText = A12.toFixed(2);
+}
+
+document.getElementById('calcBtn').addEventListener('click', compute);
+document.getElementById('resetBtn').addEventListener('click', function(){
+  // reset to defaults matching the uploaded sheet
+  document.getElementById('A2').value = 120;
+  document.getElementById('B2').value = 6;
+  document.getElementById('E2').value = 2.5;
+  document.getElementById('A5').value = 50;
+  document.getElementById('B5').value = 36;
+  document.getElementById('C5').value = 0;
+  document.getElementById('D5').value = 8;
+  document.getElementById('F5').value = 1414;
+  document.getElementById('G2').value = 0;
+  document.getElementById('G5').value = 0;
+  compute();
+});
+
+// compute on load
+compute();
+</script>
+
+<div class="footer-bottom">
+  Copyright ©2025 All rights reserved | This template is made with ❤️ by Ajay
+</div>
+
+</body>
+</html>
